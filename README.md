@@ -34,6 +34,73 @@ cd frontend && npm test
 
 Python, FastAPI, LangGraph, WebSockets, PostgreSQL, Redis, React, TypeScript, Docker.
 
+## Data model
+
+```mermaid
+erDiagram
+  users ||--o{ projects : has
+  projects ||--o{ workflow_runs : has
+  workflow_runs ||--o{ agent_tasks : has
+  workflow_runs ||--o{ agent_messages : has
+  workflow_runs ||--o{ agent_logs : has
+  projects ||--o{ project_reports : has
+  users {
+    guid id
+    string email
+    string name
+    string role
+  }
+  projects {
+    guid id
+    guid user_id
+    string title
+    text business_idea
+    string target_market
+  }
+  workflow_runs {
+    guid id
+    guid project_id
+    string status
+    datetime started_at
+    datetime completed_at
+  }
+  agent_tasks {
+    guid id
+    guid workflow_id
+    string agent_name
+    string status
+    json input_context
+  }
+  agent_messages {
+    guid id
+    guid workflow_id
+    string sender
+    string recipient
+    string message_type
+  }
+  agent_logs {
+    guid id
+    guid workflow_id
+    string agent_name
+    integer prompt_tokens
+    integer completion_tokens
+  }
+  project_reports {
+    guid id
+    guid project_id
+    string file_path
+    integer file_size
+    datetime generated_at
+  }
+  prompt_versions {
+    guid id
+    string agent_name
+    integer version
+    text system_prompt
+    json output_schema
+  }
+```
+
 ## Limits
 
 - The plans are written by a language model. Market sizes and costs in them are not checked.
